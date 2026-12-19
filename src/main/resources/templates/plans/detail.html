@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <title th:text="${plan.title}">План</title>
+</head>
+<body>
+<div th:replace="~{layout :: header}"></div>
+
+<h1 th:text="${plan.title}">Назва</h1>
+<p th:text="${plan.description}">Опис</p>
+
+<table border="1">
+    <tr><th>Дата початку</th><td th:text="${plan.startDate}"></td></tr>
+    <tr><th>Дата завершення</th><td th:text="${plan.endDate}"></td></tr>
+    <tr><th>Бюджет</th><td th:text="${plan.budget} + ' ' + ${plan.currency}"></td></tr>
+    <tr><th>Публічний</th><td th:text="${plan.isPublic} ? 'Так' : 'Ні'"></td></tr>
+</table>
+
+<h2>Фінансова аналітика</h2>
+<p>Витрачено за локаціями: <b th:text="${totalSpent}"></b></p>
+<p th:if="${remaining != null}">Залишок: <b th:text="${remaining}"></b></p>
+<p th:if="${overBudget}" style="color:red">Увага: бюджет перевищено!</p>
+
+<h2>Перевірка маршруту</h2>
+<ul th:if="${!#lists.isEmpty(routeIssues)}" style="color:red">
+    <li th:each="issue : ${routeIssues}" th:text="${issue}"></li>
+</ul>
+<p th:if="${#lists.isEmpty(routeIssues)}">Маршрут коректний.</p>
+
+<h2>Локації</h2>
+<table border="1">
+    <thead>
+    <tr>
+        <th>#</th>
+        <th>Назва</th>
+        <th>Адреса</th>
+        <th>Координати</th>
+        <th>Прибуття</th>
+        <th>Від'їзд</th>
+        <th>Бюджет</th>
+        <th>Дії</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="loc : ${plan.locations}">
+        <td th:text="${loc.visitOrder}"></td>
+        <td th:text="${loc.name}"></td>
+        <td th:text="${loc.address}"></td>
+        <td th:text="${loc.latitude} + ', ' + ${loc.longitude}"></td>
+        <td th:text="${loc.arrivalDate != null ? #temporals.format(loc.arrivalDate, 'dd.MM.yyyy HH:mm') : ''}"></td>
+        <td th:text="${loc.departureDate != null ? #temporals.format(loc.departureDate, 'dd.MM.yyyy HH:mm') : ''}"></td>
+        <td th:text="${loc.budget}"></td>
+        <td>
+            <form sec:authorize="hasRole('ADMIN')"
+                  th:action="@{/plans/{pid}/locations/{lid}/delete(pid=${plan.id}, lid=${loc.id})}"
+                  method="post">
+                <button type="submit">Видалити</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<p sec:authorize="hasRole('ADMIN')">
+    <a th:href="@{/plans/{id}/locations/new(id=${plan.id})}">Додати локацію</a>
+</p>
+
+<p><a th:href="@{/plans}">← До списку планів</a></p>
+
+<div th:replace="~{layout :: footer}"></div>
+</body>
+</html>

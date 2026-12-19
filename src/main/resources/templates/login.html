@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Вхід</title>
+</head>
+<body>
+<h1>Вхід до системи</h1>
+
+<div th:if="${param.error}">Невірний логін або пароль</div>
+<div th:if="${param.logout}">Ви вийшли з системи</div>
+
+<form th:action="@{/login}" method="post">
+    <div>
+        <label>Логін: <input type="text" name="username" required/></label>
+    </div>
+    <div>
+        <label>Пароль: <input type="password" name="password" required/></label>
+    </div>
+    <button type="submit">Увійти</button>
+</form>
+
+<p>Тестові акаунти: <b>user / user</b> (ROLE_USER), <b>admin / admin</b> (ROLE_ADMIN)</p>
+</body>
+</html>

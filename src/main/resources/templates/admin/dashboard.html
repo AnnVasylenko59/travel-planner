@@ -1,8 +1,44 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"/><title>Адмін-панель</title></head>
-    <body>
-        <h1>Панель адміністратора</h1>
-        <p>Усього планів: <b th:text="${#lists.size(plans)}"></b></p>
-    </body>
+<head>
+    <meta charset="UTF-8"/>
+    <title>Адмін-панель</title>
+</head>
+<body>
+<div th:replace="~{layout :: header}"></div>
+
+<h1>Панель адміністратора</h1>
+
+<p>Усього планів: <b th:text="${#lists.size(plans)}"></b></p>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>Назва</th>
+        <th>Дати</th>
+        <th>Бюджет</th>
+        <th>Публічний</th>
+        <th>Дії</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="plan : ${plans}">
+        <td><a th:href="@{/plans/{id}(id=${plan.id})}" th:text="${plan.title}"></a></td>
+        <td th:text="${plan.startDate} + ' — ' + ${plan.endDate}"></td>
+        <td th:text="${plan.budget} + ' ' + ${plan.currency}"></td>
+        <td th:text="${plan.isPublic} ? 'Так' : 'Ні'"></td>
+        <td>
+            <a th:href="@{/plans/{id}/edit(id=${plan.id})}">Редагувати</a>
+            <form th:action="@{/plans/{id}/delete(id=${plan.id})}" method="post" style="display:inline">
+                <button type="submit">Видалити</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<p><a th:href="@{/plans/new}">Створити новий план</a></p>
+
+<div th:replace="~{layout :: footer}"></div>
+</body>
 </html>

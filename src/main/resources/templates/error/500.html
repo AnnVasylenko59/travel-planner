@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"/><title>Помилка сервера</title></head>
+<body>
+<h1>500 — Внутрішня помилка сервера</h1>
+<p th:text="${message} ?: 'Щось пішло не так.'"></p>
+<a th:href="@{/}">На головну</a>
+</body>
+</html>

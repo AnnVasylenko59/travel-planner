@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+
+<header th:fragment="header">
+    <nav>
+        <a th:href="@{/}">Travel Planner</a>
+        <a th:href="@{/plans}">Плани</a>
+        <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin}">Адмін</a>
+        <span sec:authorize="isAuthenticated()">
+            <span th:text="${#authentication.name}">user</span>
+            <form th:action="@{/logout}" method="post" style="display:inline">
+                <button type="submit">Вийти</button>
+            </form>
+        </span>
+    </nav>
+    <hr/>
+</header>
+
+<footer th:fragment="footer">
+    <hr/>
+    <p>Travel Planner — курсова робота, 2026</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Нова локація</title>
+</head>
+<body>
+<div th:replace="~{layout :: header}"></div>
+
+<h1>Нова локація</h1>
+
+<form th:action="@{/plans/{id}/locations(id=${planId})}" th:object="${form}" method="post">
+
+    <div>
+        <label>Назва:
+            <input type="text" th:field="*{name}" required maxlength="200"/>
+        </label>
+        <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}" style="color:red"></div>
+    </div>
+
+    <div>
+        <label>Адреса:
+            <textarea th:field="*{address}" rows="2"></textarea>
+        </label>
+    </div>
+
+    <div>
+        <label>Широта:
+            <input type="number" step="0.000001" th:field="*{latitude}"/>
+        </label>
+        <div th:if="${#fields.hasErrors('latitude')}" th:errors="*{latitude}" style="color:red"></div>
+    </div>
+
+    <div>
+        <label>Довгота:
+            <input type="number" step="0.000001" th:field="*{longitude}"/>
+        </label>
+        <div th:if="${#fields.hasErrors('longitude')}" th:errors="*{longitude}" style="color:red"></div>
+    </div>
+
+    <div>
+        <label>Порядок відвідування (можна залишити порожнім — призначиться автоматично):
+            <input type="number" min="1" th:field="*{visitOrder}"/>
+        </label>
+    </div>
+
+    <div>
+        <label>Дата прибуття:
+            <input type="datetime-local" th:field="*{arrivalDate}"/>
+        </label>
+        <div th:if="${#fields.hasErrors('arrivalDate')}" th:errors="*{arrivalDate}" style="color:red"></div>
+    </div>
+
+    <div>
+        <label>Дата від'їзду:
+            <input type="datetime-local" th:field="*{departureDate}"/>
+        </label>
+        <div th:if="${#fields.hasErrors('departureDate')}" th:errors="*{departureDate}" style="color:red"></div>
+    </div>
+
+    <div>
+        <label>Бюджет:
+            <input type="number" step="0.01" min="0" th:field="*{budget}"/>
+        </label>
+    </div>
+
+    <div>
+        <label>Нотатки:
+            <textarea th:field="*{notes}" rows="2"></textarea>
+        </label>
+    </div>
+
+    <button type="submit">Додати</button>
+    <a th:href="@{/plans/{id}(id=${planId})}">Скасувати</a>
+</form>
+
+<div th:replace="~{layout :: footer}"></div>
+</body>
+</html>
