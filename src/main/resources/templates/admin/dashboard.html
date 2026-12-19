@@ -3,41 +3,44 @@
 <head>
     <meta charset="UTF-8"/>
     <title>Адмін-панель</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
 </head>
 <body>
 <div th:replace="~{layout :: header}"></div>
 
-<h1>Панель адміністратора</h1>
+<div class="content">
+    <h1>Панель адміністратора</h1>
+    <p>Усього планів: <b th:text="${#lists.size(plans)}"></b></p>
 
-<p>Усього планів: <b th:text="${#lists.size(plans)}"></b></p>
+    <p><a class="btn" th:href="@{/plans/new}">Створити новий план</a></p>
 
-<table border="1">
-    <thead>
-    <tr>
-        <th>Назва</th>
-        <th>Дати</th>
-        <th>Бюджет</th>
-        <th>Публічний</th>
-        <th>Дії</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="plan : ${plans}">
-        <td><a th:href="@{/plans/{id}(id=${plan.id})}" th:text="${plan.title}"></a></td>
-        <td th:text="${plan.startDate} + ' — ' + ${plan.endDate}"></td>
-        <td th:text="${plan.budget} + ' ' + ${plan.currency}"></td>
-        <td th:text="${plan.isPublic} ? 'Так' : 'Ні'"></td>
-        <td>
-            <a th:href="@{/plans/{id}/edit(id=${plan.id})}">Редагувати</a>
-            <form th:action="@{/plans/{id}/delete(id=${plan.id})}" method="post" style="display:inline">
-                <button type="submit">Видалити</button>
-            </form>
-        </td>
-    </tr>
-    </tbody>
-</table>
-
-<p><a th:href="@{/plans/new}">Створити новий план</a></p>
+    <table>
+        <thead>
+        <tr>
+            <th>Назва</th>
+            <th>Дати</th>
+            <th>Бюджет</th>
+            <th>Публічний</th>
+            <th>Дії</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="plan : ${plans}">
+            <td><a th:href="@{/plans/{id}(id=${plan.id})}" th:text="${plan.title}"></a></td>
+            <td th:text="${plan.startDate} + ' — ' + ${plan.endDate}"></td>
+            <td th:text="${plan.budget} + ' ' + ${plan.currency}"></td>
+            <td th:text="${plan.isPublic} ? 'Так' : 'Ні'"></td>
+            <td>
+                <a th:href="@{/plans/{id}/edit(id=${plan.id})}">Редагувати</a>
+                <form class="inline-form"
+                      th:action="@{/plans/{id}/delete(id=${plan.id})}" method="post">
+                    <button type="submit" class="danger">Видалити</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
 
 <div th:replace="~{layout :: footer}"></div>
 </body>

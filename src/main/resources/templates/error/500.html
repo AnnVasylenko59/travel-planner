@@ -1,9 +1,15 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"/><title>Помилка сервера</title></head>
+<head>
+    <meta charset="UTF-8"/>
+    <title>Помилка сервера</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
 <body>
-<h1>500 — Внутрішня помилка сервера</h1>
-<p th:text="${message} ?: 'Щось пішло не так.'"></p>
-<a th:href="@{/}">На головну</a>
+<div class="content">
+    <h1>500 — Внутрішня помилка сервера</h1>
+    <div class="danger-box" th:text="${message} ?: 'Щось пішло не так.'"></div>
+    <a class="btn" th:href="@{/}">На головну</a>
+</div>
 </body>
 </html>

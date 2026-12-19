@@ -3,76 +3,70 @@
 <head>
     <meta charset="UTF-8"/>
     <title>Нова локація</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
 </head>
 <body>
 <div th:replace="~{layout :: header}"></div>
 
-<h1>Нова локація</h1>
+<div class="content">
+    <h1>Нова локація</h1>
 
-<form th:action="@{/plans/{id}/locations(id=${planId})}" th:object="${form}" method="post">
+    <form th:action="@{/plans/{id}/locations(id=${planId})}" th:object="${form}" method="post">
 
-    <div>
-        <label>Назва:
+        <div>
+            <label>Назва</label>
             <input type="text" th:field="*{name}" required maxlength="200"/>
-        </label>
-        <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}" style="color:red"></div>
-    </div>
+            <div th:if="${#fields.hasErrors('name')}" class="error" th:errors="*{name}"></div>
+        </div>
 
-    <div>
-        <label>Адреса:
+        <div>
+            <label>Адреса</label>
             <textarea th:field="*{address}" rows="2"></textarea>
-        </label>
-    </div>
+        </div>
 
-    <div>
-        <label>Широта:
+        <div>
+            <label>Широта</label>
             <input type="number" step="0.000001" th:field="*{latitude}"/>
-        </label>
-        <div th:if="${#fields.hasErrors('latitude')}" th:errors="*{latitude}" style="color:red"></div>
-    </div>
+            <div th:if="${#fields.hasErrors('latitude')}" class="error" th:errors="*{latitude}"></div>
+        </div>
 
-    <div>
-        <label>Довгота:
+        <div>
+            <label>Довгота</label>
             <input type="number" step="0.000001" th:field="*{longitude}"/>
-        </label>
-        <div th:if="${#fields.hasErrors('longitude')}" th:errors="*{longitude}" style="color:red"></div>
-    </div>
+            <div th:if="${#fields.hasErrors('longitude')}" class="error" th:errors="*{longitude}"></div>
+        </div>
 
-    <div>
-        <label>Порядок відвідування (можна залишити порожнім — призначиться автоматично):
+        <div>
+            <label>Порядок відвідування (можна залишити порожнім)</label>
             <input type="number" min="1" th:field="*{visitOrder}"/>
-        </label>
-    </div>
+        </div>
 
-    <div>
-        <label>Дата прибуття:
+        <div>
+            <label>Дата прибуття</label>
             <input type="datetime-local" th:field="*{arrivalDate}"/>
-        </label>
-        <div th:if="${#fields.hasErrors('arrivalDate')}" th:errors="*{arrivalDate}" style="color:red"></div>
-    </div>
+            <div th:if="${#fields.hasErrors('arrivalDate')}" class="error" th:errors="*{arrivalDate}"></div>
+        </div>
 
-    <div>
-        <label>Дата від'їзду:
+        <div>
+            <label>Дата від'їзду</label>
             <input type="datetime-local" th:field="*{departureDate}"/>
-        </label>
-        <div th:if="${#fields.hasErrors('departureDate')}" th:errors="*{departureDate}" style="color:red"></div>
-    </div>
+            <div th:if="${#fields.hasErrors('departureDate')}" class="error" th:errors="*{departureDate}"></div>
+        </div>
 
-    <div>
-        <label>Бюджет:
+        <div>
+            <label>Бюджет</label>
             <input type="number" step="0.01" min="0" th:field="*{budget}"/>
-        </label>
-    </div>
+        </div>
 
-    <div>
-        <label>Нотатки:
+        <div>
+            <label>Нотатки</label>
             <textarea th:field="*{notes}" rows="2"></textarea>
-        </label>
-    </div>
+        </div>
 
-    <button type="submit">Додати</button>
-    <a th:href="@{/plans/{id}(id=${planId})}">Скасувати</a>
-</form>
+        <button type="submit">Додати</button>
+        <a class="btn" th:href="@{/plans/{id}(id=${planId})}" style="background:#6e7781">Скасувати</a>
+    </form>
+</div>
 
 <div th:replace="~{layout :: footer}"></div>
 </body>

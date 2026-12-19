@@ -4,65 +4,74 @@
 <head>
     <meta charset="UTF-8"/>
     <title>Плани подорожей</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
 </head>
 <body>
 <div th:replace="~{layout :: header}"></div>
 
-<h1>Плани подорожей</h1>
+<div class="content">
+    <h1>Плани подорожей</h1>
 
-<form th:action="@{/plans}" method="get">
-    <label>Валюта:
-        <input type="text" name="currency" th:value="${filter.currency}" maxlength="3"/>
-    </label>
-    <label>Від:
-        <input type="date" name="fromDate" th:value="${filter.fromDate}"/>
-    </label>
-    <label>До:
-        <input type="date" name="toDate" th:value="${filter.toDate}"/>
-    </label>
-    <label>
-        <input type="checkbox" name="publicOnly" value="true"
-               th:checked="${filter.publicOnly}"/> Тільки публічні
-    </label>
-    <button type="submit">Фільтрувати</button>
-</form>
+    <form class="filter-form" th:action="@{/plans}" method="get">
+        <div>
+            <label>Валюта</label>
+            <input type="text" name="currency" th:value="${filter.currency}" maxlength="3" style="width:80px"/>
+        </div>
+        <div>
+            <label>Від</label>
+            <input type="date" name="fromDate" th:value="${filter.fromDate}"/>
+        </div>
+        <div>
+            <label>До</label>
+            <input type="date" name="toDate" th:value="${filter.toDate}"/>
+        </div>
+        <div>
+            <label>
+                <input type="checkbox" name="publicOnly" value="true"
+                       th:checked="${filter.publicOnly}"/> Тільки публічні
+            </label>
+        </div>
+        <button type="submit">Фільтрувати</button>
+    </form>
 
-<p sec:authorize="hasRole('ADMIN')">
-    <a th:href="@{/plans/new}">Створити новий план</a>
-</p>
+    <p sec:authorize="hasRole('ADMIN')">
+        <a class="btn" th:href="@{/plans/new}">Створити новий план</a>
+    </p>
 
-<table border="1">
-    <thead>
-    <tr>
-        <th>Назва</th>
-        <th>Дати</th>
-        <th>Бюджет</th>
-        <th>Валюта</th>
-        <th>Публічний</th>
-        <th>Дії</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="plan : ${plans}">
-        <td><a th:href="@{/plans/{id}(id=${plan.id})}" th:text="${plan.title}">Назва</a></td>
-        <td th:text="${plan.startDate} + ' — ' + ${plan.endDate}">Дати</td>
-        <td th:text="${plan.budget}">0</td>
-        <td th:text="${plan.currency}">USD</td>
-        <td th:text="${plan.isPublic} ? 'Так' : 'Ні'">Ні</td>
-        <td>
-            <a sec:authorize="hasRole('ADMIN')"
-               th:href="@{/plans/{id}/edit(id=${plan.id})}">Редагувати</a>
-            <form sec:authorize="hasRole('ADMIN')"
-                  th:action="@{/plans/{id}/delete(id=${plan.id})}"
-                  method="post" style="display:inline">
-                <button type="submit">Видалити</button>
-            </form>
-        </td>
-    </tr>
-    </tbody>
-</table>
+    <table>
+        <thead>
+        <tr>
+            <th>Назва</th>
+            <th>Дати</th>
+            <th>Бюджет</th>
+            <th>Валюта</th>
+            <th>Публічний</th>
+            <th>Дії</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="plan : ${plans}">
+            <td><a th:href="@{/plans/{id}(id=${plan.id})}" th:text="${plan.title}">Назва</a></td>
+            <td th:text="${plan.startDate} + ' — ' + ${plan.endDate}">Дати</td>
+            <td th:text="${plan.budget}">0</td>
+            <td th:text="${plan.currency}">USD</td>
+            <td th:text="${plan.isPublic} ? 'Так' : 'Ні'">Ні</td>
+            <td>
+                <a sec:authorize="hasRole('ADMIN')"
+                   th:href="@{/plans/{id}/edit(id=${plan.id})}">Редагувати</a>
+                <form sec:authorize="hasRole('ADMIN')"
+                      class="inline-form"
+                      th:action="@{/plans/{id}/delete(id=${plan.id})}"
+                      method="post">
+                    <button type="submit" class="danger">Видалити</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
 
-<p th:if="${#lists.isEmpty(plans)}">Планів не знайдено.</p>
+    <p th:if="${#lists.isEmpty(plans)}">Планів не знайдено.</p>
+</div>
 
 <div th:replace="~{layout :: footer}"></div>
 </body>

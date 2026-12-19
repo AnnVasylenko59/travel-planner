@@ -3,23 +3,28 @@
 <head>
     <meta charset="UTF-8"/>
     <title>Вхід</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
 </head>
 <body>
-<h1>Вхід до системи</h1>
+<div class="content" style="max-width:480px">
+    <h1>Вхід до системи</h1>
 
-<div th:if="${param.error}">Невірний логін або пароль</div>
-<div th:if="${param.logout}">Ви вийшли з системи</div>
+    <div th:if="${param.error}" class="danger-box">Невірний логін або пароль</div>
+    <div th:if="${param.logout}" class="warning">Ви вийшли з системи</div>
 
-<form th:action="@{/login}" method="post">
-    <div>
-        <label>Логін: <input type="text" name="username" required/></label>
-    </div>
-    <div>
-        <label>Пароль: <input type="password" name="password" required/></label>
-    </div>
-    <button type="submit">Увійти</button>
-</form>
+    <form th:action="@{/login}" method="post">
+        <div>
+            <label>Логін</label>
+            <input type="text" name="username" required/>
+        </div>
+        <div>
+            <label>Пароль</label>
+            <input type="password" name="password" required/>
+        </div>
+        <button type="submit">Увійти</button>
+    </form>
 
-<p>Тестові акаунти: <b>user / user</b> (ROLE_USER), <b>admin / admin</b> (ROLE_ADMIN)</p>
+    <p>Тестові акаунти: <b>user / user</b> (ROLE_USER), <b>admin / admin</b> (ROLE_ADMIN)</p>
+</div>
 </body>
 </html>

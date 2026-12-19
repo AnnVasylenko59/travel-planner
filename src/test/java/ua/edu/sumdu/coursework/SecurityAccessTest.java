@@ -8,6 +8,7 @@ import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest
@@ -19,15 +20,42 @@ class SecurityAccessTest {
 
     @Test
     @WithMockUser(username = "user", roles = "USER")
-    void userCannotAccessAdminEndpoint() throws Exception {
+    void userCannotAccessAdminPanel() throws Exception {
         mockMvc.perform(get("/admin"))
                 .andExpect(status().isForbidden());
     }
 
     @Test
+    @WithMockUser(username = "user", roles = "USER")
+    void userCannotOpenCreatePlanForm() throws Exception {
+        mockMvc.perform(get("/plans/new"))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
     @WithMockUser(username = "admin", roles = "ADMIN")
-    void adminCanAccessAdminEndpoint() throws Exception {
+    void adminCanAccessAdminPanel() throws Exception {
         mockMvc.perform(get("/admin"))
                 .andExpect(status().isOk());
+    }
+
+    @Test
+    @WithMockUser(username = "admin", roles = "ADMIN")
+    void adminCanOpenCreatePlanForm() throws Exception {
+        mockMvc.perform(get("/plans/new"))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    void healthEndpointIsPublic() throws Exception {
+        mockMvc.perform(get("/actuator/health"))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    @WithMockUser(username = "user", roles = "USER")
+    void userCannotAccessActuatorMetrics() throws Exception {
+        mockMvc.perform(get("/actuator/metrics"))
+                .andExpect(status().isForbidden());
     }
 }

@@ -1,21 +1,25 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8"/>
     <title>Travel Planner</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
 </head>
 <body>
 <div th:replace="~{layout :: header}"></div>
 
-<h1>Travel Planner</h1>
-<p>Вебзастосунок для планування подорожей та аналізу бюджету.</p>
+<div class="content">
+    <h1>Travel Planner</h1>
+    <p>Вебзастосунок для планування подорожей та аналізу бюджету.</p>
 
-<ul>
-    <li><a th:href="@{/plans}">Переглянути плани подорожей</a></li>
-    <li th:if="${#authorization.expression('hasRole(''ADMIN'')')}">
-        <a th:href="@{/admin}">Панель адміністратора</a>
-    </li>
-</ul>
+    <ul>
+        <li><a th:href="@{/plans}">Переглянути плани подорожей</a></li>
+        <li sec:authorize="hasRole('ADMIN')">
+            <a th:href="@{/admin}">Панель адміністратора</a>
+        </li>
+    </ul>
+</div>
 
 <div th:replace="~{layout :: footer}"></div>
 </body>

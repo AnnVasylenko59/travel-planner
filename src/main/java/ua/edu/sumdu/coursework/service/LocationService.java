@@ -42,7 +42,9 @@ public class LocationService {
             location.setVisitOrder(max + 1);
         }
 
-        return locationRepository.save(location);
+        Location saved = locationRepository.save(location);
+        plan.getLocations().add(saved);
+        return saved;
     }
 
     public void delete(UUID locationId) {
