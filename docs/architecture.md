@@ -5,7 +5,7 @@
 * **Domain (`ua.edu.sumdu.coursework.domain`)**
     * Класи: `TravelPlan`, `Location`.
     * Відповідальність: об'єктно-реляційне відображення таблиць `travel_plans` та `locations`, збереження цілісності зв'язку `1:N`, робота з ідентифікаторами `UUID` та оптимістичним блокуванням (`version`).
-
+![img.png](img.png)
 * **Repository (`ua.edu.sumdu.coursework.repository`)**
     * Інтерфейси: `TravelPlanRepository`, `LocationRepository`.
     * Відповідальність: взаємодія з PostgreSQL через Spring Data JPA, виконання запитів пошуку, фільтрації (за датами, валютою, прапорцем `is_public`) та агрегацій без вбудованої бізнес-логіки.

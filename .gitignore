@@ -42,3 +42,4 @@ build/
 .env
 *.local
 "@ | Add-Content -Path .gitignore
+.idea/
