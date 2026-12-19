@@ -28,6 +28,6 @@ class SecurityAccessTest {
     @WithMockUser(username = "admin", roles = "ADMIN")
     void adminCanAccessAdminEndpoint() throws Exception {
         mockMvc.perform(get("/admin"))
-                .andExpect(status().isNotFound());
+                .andExpect(status().isOk());
     }
 }
