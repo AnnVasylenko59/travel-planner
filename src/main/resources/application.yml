@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: travel-planner
+  datasource:
+    url: jdbc:postgresql://localhost:5432/travel_planner
+    username: postgres
+    password: postgre
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,env
+  endpoint:
+    health:
+      show-details: when-authorized
+
+logging:
+  level:
+    root: INFO
+    ua.edu.sumdu.coursework: DEBUG
