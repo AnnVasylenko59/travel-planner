@@ -36,10 +36,7 @@ public class SecurityConfig {
                         .logoutSuccessUrl("/login?logout")
                         .permitAll()
                 )
-                .httpBasic(Customizer.withDefaults())
-                .exceptionHandling(ex -> ex
-                        .accessDeniedPage("/error/403")
-                );
+                .httpBasic(Customizer.withDefaults());
         return http.build();
     }
 
